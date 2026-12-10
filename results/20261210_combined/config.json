@@ -1,0 +1,32 @@
+{
+  "agent": "so_extraction",
+  "pipeline": null,
+  "models": [
+    "openai:6-luna",
+    "openai:6.2-sol",
+    "gemini:gemini-4-hydrogen",
+    "gemini:gemini-4-carbon",
+    "gemini:gemini-4-neon",
+    "gemini:gemini-3.8-flash",
+    "anthropic:sonnet-5-5",
+    "anthropic:opus-5-5",
+    "sonnet-4-6"
+  ],
+  "datasets": [
+    "downloaded"
+  ],
+  "bulk": true,
+  "runs_per_chat": 1,
+  "few_shot_mode": "none",
+  "skip_without_expected": true,
+  "with_baseline": true,
+  "results_dir": "/Users/tripathipranav/Documents/code/harness_agents/results/20261210_combined",
+  "merged_from": [
+    "20261210T103740Z",
+    "20261210T104925Z",
+    "20261210T105638Z"
+  ],
+  "excluded_models": [
+    "openai:6.1-terra"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "agent": "so_extraction",
+  "pipeline": null,
+  "models": [
+    "openai:6-luna",
+    "openai:6.1-terra",
+    "openai:6.2-sol",
+    "gemini:gemini-3.8-flash",
+    "gemini:gemini-4-hydrogen",
+    "gemini:gemini-4-neon",
+    "gemini:gemini-4-carbon"
+  ],
+  "datasets": [
+    "downloaded"
+  ],
+  "chat": null,
+  "chats_glob": null,
+  "bulk": true,
+  "runs_per_chat": 1,
+  "max_workers": 25,
+  "few_shot_explicit": [],
+  "few_shot_walk": [],
+  "few_shot_sweep": [],
+  "few_shot_pool_argv": [],
+  "few_shot_seed": 42,
+  "db_few_shot_limit": 0,
+  "validation_model": null,
+  "prompt_strategy": "current",
+  "skip_without_expected": true,
+  "with_baseline": true,
+  "results_dir": "/Users/tripathipranav/Documents/code/harness_agents/results/20261210T103740Z",
+  "config_file": "configs/agents.json",
+  "few_shot_mode": "none",
+  "few_shot_pool_size": 81,
+  "few_shot_default_pool_size": 81,
+  "few_shot_pool_override": null,
+  "few_shot_variants": [
+    {
+      "label": "none",
+      "count": 0,
+      "paths": []
+    }
+  ],
+  "allow_self_fewshot": false
+}

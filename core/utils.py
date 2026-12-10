@@ -20,10 +20,23 @@ BEDROCK_ANTHROPIC_MODELS = {
     "opus-4-6": "us.anthropic.claude-opus-4-6-v1",
     "opus-4-7": "us.anthropic.claude-opus-4-7",
     "opus-4-8": "us.anthropic.claude-opus-4-8",
+    "sonnet-5": "us.anthropic.claude-sonnet-5",
+    "opus-5": "us.anthropic.claude-opus-5",
+    "haiku-5-5": "us.anthropic.claude-haiku-5-5",
+    "sonnet-5-5": "us.anthropic.claude-sonnet-5-5",
+    "opus-5-5": "us.anthropic.claude-opus-5-5",
+    "fable-5-2": "us.anthropic.claude-fable-5-2",
 }
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-OPENAI_MODELS = {"5.4": "gpt-5.4-2026-03-05", "5.5": "gpt-5.5-2026-04-23"}
+OPENAI_MODELS = {
+    "5.4": "gpt-5.4-2026-03-05",
+    "5.5": "gpt-5.5-2026-04-23",
+    "6-luna": "gpt-6-luna",
+    "6.1-terra": "gpt-6.1-terra",
+    "6.2-sol": "gpt-6.2-sol",
+    "6.2-astra": "gpt-6.2-astra",
+}
 
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 
@@ -31,17 +44,25 @@ ANTHROPIC_DIRECT_MODELS = {
     "sonnet-4-5": "claude-sonnet-4-5-20250929",
     "sonnet-4-6": "claude-sonnet-4-6",
     "sonnet-5": "claude-sonnet-5",
+    "sonnet-5-5": "claude-sonnet-5-5",
+    "haiku-5-5": "claude-haiku-5-5",
     "opus-4-5": "claude-opus-4-5-20251101",
     "opus-4-6": "claude-opus-4-6",
     "opus-4-7": "claude-opus-4-7",
     "opus-4-8": "claude-opus-4-8",
     "opus-5": "claude-opus-5",
-    # "fable-5": "claude-fable-5",
+    "opus-5-5": "claude-opus-5-5",
+    "fable-5-2": "claude-fable-5-2",
 }
 
 GEMINI_MODELS = {
     "gemini-2.5-pro": "google/gemini-2.5-pro",
     "gemini-2.5-flash": "google/gemini-2.5-flash",
+    "gemini-3.5-flash-lite": "google/gemini-3.5-flash-lite",
+    "gemini-3.8-flash": "google/gemini-3.8-flash",
+    "gemini-4-hydrogen": "google/gemini-4-hydrogen",
+    "gemini-4-neon": "google/gemini-4-neon",
+    "gemini-4-carbon": "google/gemini-4-carbon",
 }
 
 DEFAULT_MODEL_KEY = "sonnet-4-6"
@@ -144,18 +165,22 @@ def _get_gemini_client(model: str):
     return instructor.from_provider(model)
 
 
-def _get_openai_client():
+def _get_openai_client(mode: instructor.Mode | None = None):
     if not OPENAI_API_KEY:
         raise ValueError("OPENAI_API_KEY is not set")
+    if mode is not None:
+        return instructor.from_openai(OpenAI(api_key=OPENAI_API_KEY), mode=mode)
     return instructor.from_openai(OpenAI(api_key=OPENAI_API_KEY))
 
 
-def _get_anthropic_client():
+def _get_anthropic_client(mode: instructor.Mode | None = None):
     if not ANTHROPIC_API_KEY:
         raise ValueError("ANTHROPIC_API_KEY is not set")
     import anthropic as anthropic_sdk
     import instructor
 
+    if mode is not None:
+        return instructor.from_anthropic(anthropic_sdk.Anthropic(api_key=ANTHROPIC_API_KEY), mode=mode)
     return instructor.from_anthropic(anthropic_sdk.Anthropic(api_key=ANTHROPIC_API_KEY))
 
 
